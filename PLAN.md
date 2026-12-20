@@ -10,7 +10,6 @@ Status: parked by BDFN on 2026-09-29; resume only on explicit direction.
 
 - [ ] ART (BDFN, 2026-09-28): run on the relevant genomes and try to exceed the Anthropic ART preprint; scope answered 2026-09-28 (reproduce plus array-first census, metagenomic viral contigs, prodigal and HMMER). Results so far in intents/art_search.md.
 	- [ ] ART 5b: IMG/VR v4.1 census, blocked until BDFN has JGI access (MGV, INPHARED, GPD and the shuffled controls are done).
-	- [x] ART 5g: do family 3 spacers (crAss orphan CRISPR arrays) match other MGV genomes (exact 25-mers, both strands), i.e. do they target competing phages? (moot 2026-09-29 00:10 EDT: only 1 of 283 family-3 regions holds a CRISPR array; the label came from the representative alone)
 	- [x] ART 5h: art-screen labels per member, not per representative (fraction of members matching Rfam, tRNA, CRISPR), test first; rerun the MGV screen and fix the counts in intents/art_search.md. (done 2026-09-29 00:25 EDT, 6764ead; MGV v2: 37 known, 56 CRISPR, 687 unexplained of 780)
 	- [x] ART 5i: family 1 (585 arrays) hits RAGATH-1-hammerhead in 133 members: check the rest below gathering threshold (cmscan -E 0.01) and whether each copy is one ribozyme. (done 2026-09-29 14:15 EDT: one hammerhead per array in 149 of 585, inside a spacer; known RNA class)
 	- [ ] Long-period repeat census (BDFN, 2026-09-28): units of 50..500 nt, copies up to several kb apart, across the same phage collections; cluster families and screen out known element classes (coding repeats, rRNA, insertion sequences) before calling anything novel. After the ART census.
@@ -44,4 +43,4 @@ Status: parked by BDFN on 2026-09-29; resume only on explicit direction.
 
 ## Documentation
 
-- [ ] Review documentation and data formats, then publish and verify the interactive README using only the fictional example. Other work stays parked. (impact: 5, exposure: 10, upfront: 3, carrying: 2, id: 01a293cb898a75ccbdd0b54411923aa6)
+- [x] Review documentation and data formats, then publish and verify the interactive README using only the fictional example. Other work stays parked. (impact: 5, exposure: 10, upfront: 3, carrying: 2, id: 01a293cb898a75ccbdd0b54411923aa6, done: 2026-12-20T09:42:35.351798222-05:00)

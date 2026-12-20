@@ -7,6 +7,8 @@ In this fictional example, three copies of `GTA` have different gaps between the
 
 ![Three highlighted GTA blocks with two letters in the first gap and four in the second.](docs/img/repeats.svg)
 
+[Explore the example](https://pmarreck.github.io/dna_repeats/README.html) to highlight each copy.
+
 `GTACCGTATGACGTA` has copies at offsets **0**, **5**, and **12**.
 Family offsets start at zero. The highlights are precomputed for this illustration.
 

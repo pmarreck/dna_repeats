@@ -79,3 +79,7 @@ Append-only record of completed PLAN.md items.
 ## Retired 2026-10-14
 
 - [x] [Now › ART (BDFN, 2026-09-28): run on the relevant genomes and try …] ART 3: INPHARED 14Apr2025 (34,062 phages, 2.1 Gb) scanned by bench/art-census in about 2 min on 64 workers; the 8 retron-class loci are the preprint's 7 plus LPJP1. (done 2026-09-28 12:00 EDT)
+
+## Retired 2026-12-20
+
+- [x] [Now › ART (BDFN, 2026-09-28): run on the relevant genomes and try …] ART 5g: do family 3 spacers (crAss orphan CRISPR arrays) match other MGV genomes (exact 25-mers, both strands), i.e. do they target competing phages? (moot 2026-09-29 00:10 EDT: only 1 of 283 family-3 regions holds a CRISPR array; the label came from the representative alone)
