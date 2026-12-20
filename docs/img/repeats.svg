@@ -1,0 +1,36 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" role="img" aria-labelledby="graphic-title graphic-desc">
+  <title id="graphic-title">Three copies of GTA</title>
+  <desc id="graphic-desc">The fictional string GTACCGTATGACGTA has copies starting at zero, five and twelve. Each highlighted group covers three letters.</desc>
+  <defs>
+    <pattern id="dots" patternUnits="userSpaceOnUse" width="20" height="20">
+      <circle cx="10" cy="10" r="1.1" fill="#30505c"/>
+    </pattern>
+    <path id="front" d="M30 98 C105 4 180 4 255 98 S405 192 480 98 S630 4 705 98 S855 192 930 98"/>
+    <g id="gta">
+      <rect x="-86" y="194" width="172" height="76" rx="14"/>
+      <g fill="#112d38" stroke="none" transform="translate(0 246)">
+        <text x="-60">G</text><text x="0">T</text><text x="60">A</text>
+      </g>
+    </g>
+  </defs>
+  <rect width="960" height="300" rx="24" fill="#112d38"/>
+  <rect width="960" height="300" rx="24" fill="url(#dots)"/>
+  <g fill="none" stroke-linecap="round">
+    <path stroke="#557c89" stroke-width="8" d="M60 65V131 M120 31V165 M180 36V160 M240 81V115 M300 53V143 M360 28V168 M420 43V153 M540 43V153 M600 28V168 M660 53V143 M720 81V115 M780 36V160 M840 31V165 M900 65V131"/>
+    <g stroke-width="11">
+      <use xlink:href="#front" stroke="#67dacf"/>
+      <use xlink:href="#front" transform="translate(0 196) scale(1 -1)" stroke="#ffac83"/>
+      <path stroke="#112d38" stroke-linecap="butt" stroke-width="23" d="M228 68Q242 82 255 98T282 128 M678 68Q692 82 705 98T732 128"/>
+      <path stroke="#67dacf" d="M228 68Q242 82 255 98T282 128 M678 68Q692 82 705 98T732 128"/>
+    </g>
+  </g>
+  <g text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-weight="bold" font-size="44" fill="#b9f68b">
+    <g fill="#eef7fa" transform="translate(0 246)">
+      <text x="240">C</text><text x="300">C</text>
+      <text x="540">T</text><text x="600">G</text><text x="660">A</text><text x="720">C</text>
+    </g>
+    <g id="unit-1" transform="translate(120)"><use xlink:href="#gta"/></g>
+    <g id="unit-2" transform="translate(420)"><use xlink:href="#gta"/></g>
+    <g id="unit-3" transform="translate(840)"><use xlink:href="#gta"/></g>
+  </g>
+</svg>

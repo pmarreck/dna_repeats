@@ -41,3 +41,7 @@ Status: parked by BDFN on 2026-09-29; resume only on explicit direction.
 - [x] BDFN 2026-09-29: the held-out chart gets a separate column with dna-repeats' multiplier over the best previous tool per axis (e.g. "44x"). (done 2026-09-29 14:45 EDT; tested in tests/bench/run)
 - [x] CR8c: per-length exact candidates (lengthCandidates: one window scan per start for all lengths, tested against the definition); identical output, verify 47/47; E. coli one thread --crispr 139 -> 118 ms, --art 1196 -> 831 ms user; held-out #3 one thread 3.72 -> 3.32 s, multi-thread unchanged. (done 2026-09-29 14:25 EDT)
 - [x] CR14 (backlog): u32 positions with a >4 GiB record guard; keep only needed family headers in callArrays (main.zig:207). (closed 2026-09-29 14:55 EDT, measured: on CP048835.1 (9.56 Mb, peak 12.3 MB at --crispr -j 1) all positions are 0.36 MB as usize, so u32 saves ~1.5%; family headers ~0.44 MB; the peak is the input genome, ~1 byte per base. Not worth the refactor.)
+
+## Documentation
+
+- [ ] Review documentation and data formats, then publish and verify the interactive README using only the fictional example. Other work stays parked. (impact: 5, exposure: 10, upfront: 3, carrying: 2, id: 01a293cb898a75ccbdd0b54411923aa6)

@@ -62,8 +62,17 @@
 			opponents = system: import ./nix/opponents.nix { pkgs = nixpkgs.legacyPackages.${system}; };
 			benchdata = system: import ./nix/benchdata.nix { pkgs = nixpkgs.legacyPackages.${system}; };
 		in {
-			packages = forSystems (system: { default = package system "build"; } // opponents system // benchdata system);
+			packages = forSystems (system: {
+				default = package system "build";
+				pages = import ./nix/pages.nix { pkgs = nixpkgs.legacyPackages.${system}; inherit self; };
+			} // opponents system // benchdata system);
 			checks = forSystems (system: {
+				pages = nixpkgs.legacyPackages.${system}.runCommand "dna-repeats-pages-tests" {
+					nativeBuildInputs = [ nixpkgs.legacyPackages.${system}.jq ];
+				} ''
+					bash ${./tests/pages/run} ${self.packages.${system}.pages}
+					touch $out
+				'';
 				test = package system "test";
 				# Cross-compile the release build for every supported OS/arch.
 				cross = package system "cross";

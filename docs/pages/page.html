@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dna-repeats · Read a repeat family</title>
+<meta name="description" content="@@DESCRIPTION@@">
+<link rel="canonical" href="@@BASE@@README.html">
+<link rel="icon" type="image/png" href="data:image/png;base64,@@ICON@@">
+<link rel="apple-touch-icon" href="@@BASE@@icon.png">
+<meta property="og:title" content="dna-repeats · Read a repeat family">
+<meta property="og:type" content="website">
+<meta property="og:url" content="@@BASE@@README.html">
+<meta property="og:description" content="@@DESCRIPTION@@">
+<meta property="og:image" content="@@BASE@@card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="@@ALT@@">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="dna-repeats · Read a repeat family">
+<meta name="twitter:description" content="@@DESCRIPTION@@">
+<meta name="twitter:image" content="@@BASE@@card.png">
+<meta name="twitter:image:alt" content="@@ALT@@">
+<script type="application/json" id="frontmatter">@@META@@</script>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112d38;--mint:#b9f68b;--paper:#f7f6ee;--line:#b5c5bf;--teal:#086860;--mono:"Berkeley Mono",ui-monospace,monospace}
+body{max-width:1210px;margin:auto;padding:0 4vw 24px;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+header,footer,.bar,nav,.choice{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header,footer{font:14px var(--mono);padding:22px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav{flex-wrap:wrap}
+a{color:var(--teal);text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #dd641b;outline-offset:4px}
+.brand,.label,.choice,code,pre,.reset{font-family:var(--mono)}
+.brand,.label{font-size:13px;font-weight:bold;letter-spacing:.09em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:27px;height:27px;border-radius:50%;background:repeating-linear-gradient(120deg,var(--teal) 0 4px,transparent 4px 7px)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(46px,7vw,86px);line-height:1.06;letter-spacing:-.07em;margin:32px 0 12px}
+h2{font-size:28px;letter-spacing:-.04em;line-height:1.2;margin-bottom:12px}
+p+p{margin-top:14px}
+.intro{font-size:clamp(17px,1.6vw,20px);max-width:82ch;margin-bottom:26px}
+#map{display:grid;grid-template-columns:1.82fr 1fr;background:var(--ink);color:#fff;border-radius:22px;overflow:hidden}
+figure,aside{margin:0;padding:clamp(18px,2.5vw,32px);min-width:0}
+figure{display:grid;align-content:space-between;gap:14px}
+.label{color:#b4d6da}
+svg{display:block;width:100%;height:auto}
+figcaption,.hint{font-size:15px;color:#d3e6eb}
+figcaption code{color:var(--mint);white-space:nowrap}
+aside{background:#193c48}
+.reset{color:white;font-size:14px;padding:8px 0}
+aside h2{font-size:23px;margin:0}
+.choice{display:grid;grid-template-columns:1fr auto 1em;border:1px solid #6e919a;border-radius:10px;color:white;padding:12px 15px;margin-top:10px;text-decoration:none;font-size:16px;scroll-margin-top:55vh}
+.choice:hover{background:#285666}
+.choice:after{content:"↗"}
+.choice:target{background:var(--mint);border-color:var(--mint);color:var(--ink)}
+.choice:target:after{content:"✓";font-weight:bold}
+#map:has(.choice:target) svg [id^="unit-"]{fill:#a9c2ca}
+#map:has(#hit-1:target) #unit-1,
+#map:has(#hit-2:target) #unit-2,
+#map:has(#hit-3:target) #unit-3{fill:var(--mint);stroke:var(--mint);stroke-width:4}
+#map:has(.choice:target) svg text{stroke:none}
+.hint{margin:8px 0 16px}
+.notes{margin:32px 0;display:grid;grid-template-columns:1fr 1fr;gap:2rem 4vw}
+section{min-width:0;scroll-margin-top:1em;border-top:1px solid var(--line);padding-top:20px}
+pre{padding:16px;background:#e5ece5;font-size:15px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+code{font-size:.95em;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);border-bottom:0}
+@media(max-width:820px){
+  #map,.notes{grid-template-columns:1fr}
+  figure{gap:8px}
+  svg{max-width:540px;margin:auto}
+  header,footer{padding:16px 0;font-size:13px}
+  h1{margin-top:20px}
+  .intro{margin-bottom:18px}
+  .hint{margin:4px 0 10px}
+  .choice{padding:10px 14px}
+}
+@media(max-width:500px){header{gap:.5rem}.brand{font-size:11px}nav{gap:12px}.choice{font-size:15px}aside h2{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+  <span class="brand"><span class="logo"></span>dna-repeats</span>
+  <nav aria-label="Readme"><a href="#quick-start">Quick start</a><a href="@@REPO@@">GitHub ↗</a></nav>
+</header>
+<main>
+<div class="intro">
+@@LEAD@@
+</div>
+<div id="map">
+  <figure>
+    <div class="label">Fictional string &nbsp; / &nbsp; 15 letters</div>
+@@GRAPHIC@@
+    <figcaption>
+@@CAPTION@@
+    </figcaption>
+  </figure>
+  <aside aria-label="Highlight a copy">
+    <div class="bar"><h2>Select a copy</h2><a class="reset" href="#map">Reset</a></div>
+    <p class="hint">Choose a range to highlight its letters. Both endpoints are included.</p>
+    <a class="choice" id="hit-1" href="#hit-1"><b>First</b> <span>0–2</span></a>
+    <a class="choice" id="hit-2" href="#hit-2"><b>Second</b> <span>5–7</span></a>
+    <a class="choice" id="hit-3" href="#hit-3"><b>Third</b> <span>12–14</span></a>
+  </aside>
+</div>
+<div class="notes">
+@@NOTES@@
+</div>
+</main>
+<footer><span>@@REVISION@@</span><a href="@@REPO@@/blob/yolo/LICENSE">MIT license ↗</a></footer>
+</body>
+</html>
