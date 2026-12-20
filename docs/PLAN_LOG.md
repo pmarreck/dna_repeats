@@ -83,3 +83,4 @@ Append-only record of completed PLAN.md items.
 ## Retired 2026-12-20
 
 - [x] [Now › ART (BDFN, 2026-09-28): run on the relevant genomes and try …] ART 5g: do family 3 spacers (crAss orphan CRISPR arrays) match other MGV genomes (exact 25-mers, both strands), i.e. do they target competing phages? (moot 2026-09-29 00:10 EDT: only 1 of 283 family-3 regions holds a CRISPR array; the label came from the representative alone)
+- [x] [Now › ART (BDFN, 2026-09-28): run on the relevant genomes and try …] ART 5h: art-screen labels per member, not per representative (fraction of members matching Rfam, tRNA, CRISPR), test first; rerun the MGV screen and fix the counts in intents/art_search.md. (done 2026-09-29 00:25 EDT, 6764ead; MGV v2: 37 known, 56 CRISPR, 687 unexplained of 780)

@@ -10,7 +10,6 @@ Status: parked by BDFN on 2026-09-29; resume only on explicit direction.
 
 - [ ] ART (BDFN, 2026-09-28): run on the relevant genomes and try to exceed the Anthropic ART preprint; scope answered 2026-09-28 (reproduce plus array-first census, metagenomic viral contigs, prodigal and HMMER). Results so far in intents/art_search.md.
 	- [ ] ART 5b: IMG/VR v4.1 census, blocked until BDFN has JGI access (MGV, INPHARED, GPD and the shuffled controls are done).
-	- [x] ART 5h: art-screen labels per member, not per representative (fraction of members matching Rfam, tRNA, CRISPR), test first; rerun the MGV screen and fix the counts in intents/art_search.md. (done 2026-09-29 00:25 EDT, 6764ead; MGV v2: 37 known, 56 CRISPR, 687 unexplained of 780)
 	- [x] ART 5i: family 1 (585 arrays) hits RAGATH-1-hammerhead in 133 members: check the rest below gathering threshold (cmscan -E 0.01) and whether each copy is one ribozyme. (done 2026-09-29 14:15 EDT: one hammerhead per array in 149 of 585, inside a spacer; known RNA class)
 	- [ ] Long-period repeat census (BDFN, 2026-09-28): units of 50..500 nt, copies up to several kb apart, across the same phage collections; cluster families and screen out known element classes (coding repeats, rRNA, insertion sequences) before calling anything novel. After the ART census.
 	- [ ] ART 6: findings report and README section.
@@ -44,4 +43,4 @@ Status: parked by BDFN on 2026-09-29; resume only on explicit direction.
 ## Documentation
 
 - [x] Review documentation and data formats, then publish and verify the interactive README using only the fictional example. Other work stays parked. (impact: 5, exposure: 10, upfront: 3, carrying: 2, id: 01a293cb898a75ccbdd0b54411923aa6, done: 2026-12-20T09:42:35.351798222-05:00)
-- [ ] Build the seeded fictional repeat map and migrate both Pages URLs to Elm. Verify the deployed page, preserve existing links and keep the research hold. (impact: 5, exposure: 10, upfront: 4, carrying: 2, id: 01a2950d2c4a79e6a6d0eb01ad329100)
+- [x] Published the seeded Elm illustration on both Pages URLs (gh-pages 1c66a94). The deployed files match the tested Nix output. Existing links work and the research hold remains in place. (impact: 5, exposure: 10, upfront: 4, carrying: 2, id: 01a2950d2c4a79e6a6d0eb01ad329100, commit: 25b1715, done: 2026-12-20T16:19:25.432101145-05:00)
