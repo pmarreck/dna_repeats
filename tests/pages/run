@@ -7,7 +7,8 @@ test -s "$page" || { echo 'Missing interactive README.html' >&2; exit 1; }
 cmp "$page" "$site/index.html" || exit 1
 test -f "$site/.nojekyll" || exit 1
 test -s "$site/card.png" && test -s "$site/icon.png" || exit 1
-test "$(grep -c '<script' "$page")" = 1 || exit 1
+test "$(grep -o '<script' "$page" | wc -l)" = 3 || exit 1
+test "$(grep -cx '<script>' "$page")" = 2 || exit 1
 sed -n 's|^<script type="application/json" id="frontmatter">\(.*\)</script>$|\1|p' "$page" |
   jq -es 'length == 1 and .[0].schema == 1 and .[0].sources == ["README.md","docs/img/repeats.svg"]' >/dev/null || exit 1
 if grep -Eq '@@[A-Z]+@@|/nix/store/|/home/|<input|<form|<iframe|<object|<embed|on(click|load)=' "$page"; then
