@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dna-repeats · Read a repeat family</title>
+<meta name="description" content="Select one of three precomputed copies of GTA in a fictional string and see its offsets.">
+<link rel="canonical" href="https://pmarreck.github.io/dna_repeats/README.html">
+<link rel="icon" type="image/png" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="https://pmarreck.github.io/dna_repeats/icon.png">
+<meta property="og:title" content="dna-repeats · Read a repeat family">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pmarreck.github.io/dna_repeats/README.html">
+<meta property="og:description" content="Select one of three precomputed copies of GTA in a fictional string and see its offsets.">
+<meta property="og:image" content="https://pmarreck.github.io/dna_repeats/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A double helix over three highlighted GTA blocks.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="dna-repeats · Read a repeat family">
+<meta name="twitter:description" content="Select one of three precomputed copies of GTA in a fictional string and see its offsets.">
+<meta name="twitter:image" content="https://pmarreck.github.io/dna_repeats/card.png">
+<meta name="twitter:image:alt" content="A double helix over three highlighted GTA blocks.">
+<script type="application/json" id="frontmatter">{"demo":"precomputed","kind":"guide","language":"en","revision":"5c7eb41688dc621b5096f0072c03359577c10904","schema":1,"sources":["README.md","docs/img/repeats.svg"],"title":"dna-repeats"}</script>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#112d38;--mint:#b9f68b;--paper:#f7f6ee;--line:#b5c5bf;--teal:#086860;--mono:"Berkeley Mono",ui-monospace,monospace}
+body{max-width:1210px;margin:auto;padding:0 4vw 24px;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
+header,footer,.bar,nav,.choice{display:flex;align-items:center;justify-content:space-between;gap:1rem}
+header,footer{font:14px var(--mono);padding:22px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+nav{flex-wrap:wrap}
+a{color:var(--teal);text-underline-offset:4px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #dd641b;outline-offset:4px}
+.brand,.label,.choice,code,pre,.reset{font-family:var(--mono)}
+.brand,.label{font-size:13px;font-weight:bold;letter-spacing:.09em;text-transform:uppercase}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:27px;height:27px;border-radius:50%;background:repeating-linear-gradient(120deg,var(--teal) 0 4px,transparent 4px 7px)}
+h1,h2,p{margin:0}
+h1{font-size:clamp(46px,7vw,86px);line-height:1.06;letter-spacing:-.07em;margin:32px 0 12px}
+h2{font-size:28px;letter-spacing:-.04em;line-height:1.2;margin-bottom:12px}
+p+p{margin-top:14px}
+.intro{font-size:clamp(17px,1.6vw,20px);max-width:82ch;margin-bottom:26px}
+#map{display:grid;grid-template-columns:1.82fr 1fr;background:var(--ink);color:#fff;border-radius:22px;overflow:hidden}
+figure,aside{margin:0;padding:clamp(18px,2.5vw,32px);min-width:0}
+figure{display:grid;align-content:space-between;gap:14px}
+.label{color:#b4d6da}
+svg{display:block;width:100%;height:auto}
+figcaption,.hint{font-size:15px;color:#d3e6eb}
+figcaption code{color:var(--mint);white-space:nowrap}
+aside{background:#193c48}
+.reset{color:white;font-size:14px;padding:8px 0}
+aside h2{font-size:23px;margin:0}
+.choice{display:grid;grid-template-columns:1fr auto 1em;border:1px solid #6e919a;border-radius:10px;color:white;padding:12px 15px;margin-top:10px;text-decoration:none;font-size:16px;scroll-margin-top:55vh}
+.choice:hover{background:#285666}
+.choice:after{content:"↗"}
+.choice:target{background:var(--mint);border-color:var(--mint);color:var(--ink)}
+.choice:target:after{content:"✓";font-weight:bold}
+#map:has(.choice:target) svg [id^="unit-"]{fill:#a9c2ca}
+#map:has(#hit-1:target) #unit-1,
+#map:has(#hit-2:target) #unit-2,
+#map:has(#hit-3:target) #unit-3{fill:var(--mint);stroke:var(--mint);stroke-width:4}
+#map:has(.choice:target) svg text{stroke:none}
+.hint{margin:8px 0 16px}
+.notes{margin:32px 0;display:grid;grid-template-columns:1fr 1fr;gap:2rem 4vw}
+section{min-width:0;scroll-margin-top:1em;border-top:1px solid var(--line);padding-top:20px}
+pre{padding:16px;background:#e5ece5;font-size:15px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+code{font-size:.95em;overflow-wrap:anywhere}
+footer{border-top:1px solid var(--line);border-bottom:0}
+@media(max-width:820px){
+  #map,.notes{grid-template-columns:1fr}
+  figure{gap:8px}
+  svg{max-width:540px;margin:auto}
+  header,footer{padding:16px 0;font-size:13px}
+  h1{margin-top:20px}
+  .intro{margin-bottom:18px}
+  .hint{margin:4px 0 10px}
+  .choice{padding:10px 14px}
+}
+@media(max-width:500px){header{gap:.5rem}.brand{font-size:11px}nav{gap:12px}.choice{font-size:15px}aside h2{font-size:21px}}
+</style>
+</head>
+<body>
+<header>
+  <span class="brand"><span class="logo"></span>dna-repeats</span>
+  <nav aria-label="Readme"><a href="#quick-start">Quick start</a><a href="https://github.com/pmarreck/dna_repeats">GitHub ↗</a></nav>
+</header>
+<main>
+<div class="intro">
+<h1>dna-repeats</h1>
+<p>Find repeated stretches of DNA and see exactly where each copy starts. The <strong>dna-repeats</strong> CLI reports repeat families and CRISPR arrays as text or JSON. One <a href="#benchmark">benchmark run</a> covered 30 genomes in 0.56 seconds. In this fictional example, three copies of <code>GTA</code> have different gaps between them.</p>
+</div>
+<div id="map">
+  <figure>
+    <div class="label">Fictional string &nbsp; / &nbsp; 15 letters</div>
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 300" width="960" height="300" role="img" aria-labelledby="graphic-title graphic-desc">
+  <title id="graphic-title">Three copies of GTA</title>
+  <desc id="graphic-desc">The fictional string GTACCGTATGACGTA has copies starting at zero, five and twelve. Each highlighted group covers three letters.</desc>
+  <defs>
+    <pattern id="dots" patternUnits="userSpaceOnUse" width="20" height="20">
+      <circle cx="10" cy="10" r="1.1" fill="#30505c"/>
+    </pattern>
+    <path id="front" d="M30 98 C105 4 180 4 255 98 S405 192 480 98 S630 4 705 98 S855 192 930 98"/>
+    <g id="gta">
+      <rect x="-86" y="194" width="172" height="76" rx="14"/>
+      <g fill="#112d38" stroke="none" transform="translate(0 246)">
+        <text x="-60">G</text><text x="0">T</text><text x="60">A</text>
+      </g>
+    </g>
+  </defs>
+  <rect width="960" height="300" rx="24" fill="#112d38"/>
+  <rect width="960" height="300" rx="24" fill="url(#dots)"/>
+  <g fill="none" stroke-linecap="round">
+    <path stroke="#557c89" stroke-width="8" d="M60 65V131 M120 31V165 M180 36V160 M240 81V115 M300 53V143 M360 28V168 M420 43V153 M540 43V153 M600 28V168 M660 53V143 M720 81V115 M780 36V160 M840 31V165 M900 65V131"/>
+    <g stroke-width="11">
+      <use xlink:href="#front" stroke="#67dacf"/>
+      <use xlink:href="#front" transform="translate(0 196) scale(1 -1)" stroke="#ffac83"/>
+      <path stroke="#112d38" stroke-linecap="butt" stroke-width="23" d="M228 68Q242 82 255 98T282 128 M678 68Q692 82 705 98T732 128"/>
+      <path stroke="#67dacf" d="M228 68Q242 82 255 98T282 128 M678 68Q692 82 705 98T732 128"/>
+    </g>
+  </g>
+  <g text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-weight="bold" font-size="44" fill="#b9f68b">
+    <g fill="#eef7fa" transform="translate(0 246)">
+      <text x="240">C</text><text x="300">C</text>
+      <text x="540">T</text><text x="600">G</text><text x="660">A</text><text x="720">C</text>
+    </g>
+    <g id="unit-1" transform="translate(120)"><use xlink:href="#gta"/></g>
+    <g id="unit-2" transform="translate(420)"><use xlink:href="#gta"/></g>
+    <g id="unit-3" transform="translate(840)"><use xlink:href="#gta"/></g>
+  </g>
+</svg>
+    <figcaption>
+<p><code>GTACCGTATGACGTA</code> has copies at offsets <strong>0</strong>, <strong>5</strong>, and <strong>12</strong>. Family offsets start at zero. The highlights are precomputed for this illustration.</p>
+    </figcaption>
+  </figure>
+  <aside aria-label="Highlight a copy">
+    <div class="bar"><h2>Select a copy</h2><a class="reset" href="#map">Reset</a></div>
+    <p class="hint">Choose a range to highlight its letters. Both endpoints are included.</p>
+    <a class="choice" id="hit-1" href="#hit-1"><b>First</b> <span>0–2</span></a>
+    <a class="choice" id="hit-2" href="#hit-2"><b>Second</b> <span>5–7</span></a>
+    <a class="choice" id="hit-3" href="#hit-3"><b>Third</b> <span>12–14</span></a>
+  </aside>
+</div>
+<div class="notes">
+<section id="quick-start" class="level2">
+<h2>Quick start</h2>
+<p>With <a href="https://nixos.org/download/">Nix</a> and flakes enabled, open the command reference.</p>
+<pre class="sh"><code>nix run github:pmarreck/dna_repeats -- --help</code></pre>
+<p>From a checkout, run <code>./build</code> and then <code>./result/bin/dna-repeats --help</code>. See the <a href="https://github.com/pmarreck/dna_repeats/blob/yolo/docs/reference.md#usage">CLI reference</a> for output columns and <a href="https://github.com/pmarreck/dna_repeats/blob/yolo/docs/reference.md#limits">limitations</a>.</p>
+</section>
+<section id="benchmark" class="level2">
+<h2>Benchmark</h2>
+<p>On held-out set 3, dna-repeats found <strong>68 of 73</strong> curated arrays across 30 genomes. The <a href="https://github.com/pmarreck/dna_repeats/tree/13cb5b477cdffb646c3b7c4750e4a5027d5b8f40/bench">scoreboard log</a> records a run at <a href="https://github.com/pmarreck/dna_repeats/commit/1d0dcca5df2a65573fbef376cce7dfa3d53847e4"><code>1d0dcca</code></a> on an AMD Threadripper 3990X with 128 hardware threads. Summed wall time was 0.56 seconds at the default thread count and 3.78 seconds on one thread. These are observations from one machine. See the <a href="https://github.com/pmarreck/dna_repeats/blob/yolo/docs/reference.md#benchmark-details">scoring criteria and comparison runs</a>.</p>
+</section>
+</div>
+</main>
+<footer><span>r126-5c7eb4</span><a href="https://github.com/pmarreck/dna_repeats/blob/yolo/LICENSE">MIT license ↗</a></footer>
+</body>
+</html>

@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Check the public product, including the example available without scripting.
+set -u
+site=$1
+page=$site/README.html
+test -s "$page" || { echo 'Missing interactive README.html' >&2; exit 1; }
+cmp "$page" "$site/index.html" || exit 1
+test -f "$site/.nojekyll" || exit 1
+test -s "$site/card.png" && test -s "$site/icon.png" || exit 1
+test "$(grep -c '<script' "$page")" = 1 || exit 1
+sed -n 's|^<script type="application/json" id="frontmatter">\(.*\)</script>$|\1|p' "$page" |
+  jq -es 'length == 1 and .[0].schema == 1 and .[0].sources == ["README.md","docs/img/repeats.svg"]' >/dev/null || exit 1
+if grep -Eq '@@[A-Z]+@@|/nix/store/|/home/|<input|<form|<iframe|<object|<embed|on(click|load)=' "$page"; then
+  echo 'Unexpected template residue, local path or active content' >&2
+  exit 1
+fi
+for expected in 'GTACCGTATGACGTA' '0.56' '1d0dcca' '3.78' '68 of 73' 'precomputed' 'href="#map"' 'id="map"'; do
+  grep -Fq "$expected" "$page" || { echo "Missing $expected" >&2; exit 1; }
+done
+for i in 1 2 3; do
+  case "$i" in
+    1) offsets='0–2' ;;
+    2) offsets='5–7' ;;
+    3) offsets='12–14' ;;
+  esac
+  grep -F "id=\"hit-$i\"" "$page" | grep -F "href=\"#hit-$i\"" | grep -Fq "$offsets" || exit 1
+  grep -Fq "id=\"unit-$i\"" "$page" && grep -Fq ":has(#hit-$i:target) #unit-$i" "$page" || exit 1
+done
+# librsvg renders only the first position in a list of x coordinates.
+# One letter per text node keeps the preview and browser placements identical.
+test "$(grep -oE '<text x="-?[0-9]+">[ACGT]</text>' "$page" | cut -d'>' -f2 | cut -c1 | tr -d '\n')" = GTACCTGAC || exit 1
