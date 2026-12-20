@@ -16,18 +16,12 @@ sed -e '/^## Development$/,$d' -e '/^\[Explore the example\]/d' \
   pandoc --from=gfm --to=html5 --section-divs --wrap=none --no-highlight |
   sed '1{/<section id="dna-repeats"/d;};${/<\/section>/d;}' > body
 test "$(grep -c 'src="docs/img/repeats.svg"' body)" = 1
-sed '/<section id="quick-start"/,$d' body | sed '/<img /,$d' > lead
+sed '1d; /<section id="quick-start"/,$d' body | sed '/<img /,$d' > lead
 sed '1,/<img /d; /<section id="quick-start"/,$d' body > caption
 sed -n '/<section id="quick-start"/,$p' body > notes
 test -s lead && test -s caption && test -s notes || exit 1
 
-sed -e "s|@@BASE@@|$base|g" -e "s|@@REPO@@|$repo|g" \
-    -e "s|@@REVISION@@|$revision|g" -e "s|@@META@@|$frontmatter|g" \
-    -e "s|@@ICON@@|$(base64 -w0 "$out/icon.png")|g" \
-    -e 's|@@DESCRIPTION@@|Select one of three precomputed copies of GTA in a fictional string and see its offsets.|g' \
-    -e 's|@@ALT@@|A double helix over three highlighted GTA blocks.|g' \
-    -e '/^@@LEAD@@$/r lead' -e '/^@@CAPTION@@$/r caption' \
-    -e "/^@@GRAPHIC@@$/r $graphic" -e '/^@@NOTES@@$/r notes' \
-    -e '/^@@[A-Z]*@@$/d' "$template" > "$out/README.html"
+export repo base
+node "$illustration" 42 > "$out/README.html"
 cp "$out/README.html" "$out/index.html"
 touch "$out/.nojekyll"

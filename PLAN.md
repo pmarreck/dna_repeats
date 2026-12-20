@@ -44,3 +44,4 @@ Status: parked by BDFN on 2026-09-29; resume only on explicit direction.
 ## Documentation
 
 - [x] Review documentation and data formats, then publish and verify the interactive README using only the fictional example. Other work stays parked. (impact: 5, exposure: 10, upfront: 3, carrying: 2, id: 01a293cb898a75ccbdd0b54411923aa6, done: 2026-12-20T09:42:35.351798222-05:00)
+- [ ] Build the seeded fictional repeat map and migrate both Pages URLs to Elm. Verify the deployed page, preserve existing links and keep the research hold. (impact: 5, exposure: 10, upfront: 4, carrying: 2, id: 01a2950d2c4a79e6a6d0eb01ad329100)

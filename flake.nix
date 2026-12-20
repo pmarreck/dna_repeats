@@ -1,7 +1,8 @@
 {
 	description = "Gap-constrained DNA repeat-family finder built on PCRE2 capture history";
 	inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-	outputs = { self, nixpkgs }:
+	inputs.random.url = "github:pmarreck/random/025671ff4b83820885a1c26bf417e5e8739686c0";
+	outputs = { self, nixpkgs, random }:
 		let
 			systems = [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ];
 			forSystems = nixpkgs.lib.genAttrs systems;
@@ -64,13 +65,15 @@
 		in {
 			packages = forSystems (system: {
 				default = package system "build";
-				pages = import ./nix/pages.nix { pkgs = nixpkgs.legacyPackages.${system}; inherit self; };
+				pages = import ./nix/pages.nix { pkgs = nixpkgs.legacyPackages.${system}; inherit self; randomz = random.packages.${system}.random-zig; };
 			} // opponents system // benchdata system);
 			checks = forSystems (system: {
+				elm = import ./web/checks.nix { pkgs = nixpkgs.legacyPackages.${system}; };
 				pages = nixpkgs.legacyPackages.${system}.runCommand "dna-repeats-pages-tests" {
-					nativeBuildInputs = [ nixpkgs.legacyPackages.${system}.jq ];
+					nativeBuildInputs = with nixpkgs.legacyPackages.${system}; [ jq nodejs ];
 				} ''
 					bash ${./tests/pages/run} ${self.packages.${system}.pages}
+					node ${./tests/pages/seeded.mjs} ${self.packages.${system}.pages}/README.html
 					touch $out
 				'';
 				test = package system "test";

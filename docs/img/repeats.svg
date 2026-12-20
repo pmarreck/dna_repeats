@@ -24,7 +24,7 @@
       <path stroke="#67dacf" d="M228 68Q242 82 255 98T282 128 M678 68Q692 82 705 98T732 128"/>
     </g>
   </g>
-  <g text-anchor="middle" font-family="DejaVu Sans Mono,monospace" font-weight="bold" font-size="44" fill="#b9f68b">
+  <g text-anchor="middle" font-family="'Berkeley Mono',ui-monospace,monospace" font-weight="bold" font-size="44" fill="#b9f68b">
     <g fill="#eef7fa" transform="translate(0 246)">
       <text x="240">C</text><text x="300">C</text>
       <text x="540">T</text><text x="600">G</text><text x="660">A</text><text x="720">C</text>

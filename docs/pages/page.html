@@ -3,112 +3,101 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>dna-repeats · Read a repeat family</title>
-<meta name="description" content="@@DESCRIPTION@@">
+<title>dna-repeats · Hidden in 65,536 letters</title>
+<meta name="description" content="Explore 14 copies of one 24-letter string in a fictional example built from seed 42.">
 <link rel="canonical" href="@@BASE@@README.html">
 <link rel="icon" type="image/png" href="data:image/png;base64,@@ICON@@">
 <link rel="apple-touch-icon" href="@@BASE@@icon.png">
-<meta property="og:title" content="dna-repeats · Read a repeat family">
+<meta property="og:title" content="dna-repeats · Hidden in 65,536 letters">
 <meta property="og:type" content="website">
 <meta property="og:url" content="@@BASE@@README.html">
-<meta property="og:description" content="@@DESCRIPTION@@">
+<meta property="og:description" content="Explore 14 copies of one 24-letter string in a fictional example built from seed 42.">
 <meta property="og:image" content="@@BASE@@card.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="@@ALT@@">
+<meta property="og:image:alt" content="A double helix over three highlighted GTA blocks.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="dna-repeats · Read a repeat family">
-<meta name="twitter:description" content="@@DESCRIPTION@@">
+<meta name="twitter:title" content="dna-repeats · Hidden in 65,536 letters">
+<meta name="twitter:description" content="Explore 14 copies of one 24-letter string in a fictional example built from seed 42.">
 <meta name="twitter:image" content="@@BASE@@card.png">
-<meta name="twitter:image:alt" content="@@ALT@@">
+<meta name="twitter:image:alt" content="A double helix over three highlighted GTA blocks.">
 <script type="application/json" id="frontmatter">@@META@@</script>
 <style>
-*{box-sizing:border-box}
-:root{--ink:#112d38;--mint:#b9f68b;--paper:#f7f6ee;--line:#b5c5bf;--teal:#086860;--mono:"Berkeley Mono",ui-monospace,monospace}
-body{max-width:1210px;margin:auto;padding:0 4vw 24px;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,sans-serif}
-header,footer,.bar,nav,.choice{display:flex;align-items:center;justify-content:space-between;gap:1rem}
-header,footer{font:14px var(--mono);padding:22px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
-nav{flex-wrap:wrap}
-a{color:var(--teal);text-underline-offset:4px}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid #dd641b;outline-offset:4px}
-.brand,.label,.choice,code,pre,.reset{font-family:var(--mono)}
-.brand,.label{font-size:13px;font-weight:bold;letter-spacing:.09em;text-transform:uppercase}
-.brand{display:flex;align-items:center;gap:10px}
-.logo{width:27px;height:27px;border-radius:50%;background:repeating-linear-gradient(120deg,var(--teal) 0 4px,transparent 4px 7px)}
-h1,h2,p{margin:0}
-h1{font-size:clamp(46px,7vw,86px);line-height:1.06;letter-spacing:-.07em;margin:32px 0 12px}
-h2{font-size:28px;letter-spacing:-.04em;line-height:1.2;margin-bottom:12px}
-p+p{margin-top:14px}
-.intro{font-size:clamp(17px,1.6vw,20px);max-width:82ch;margin-bottom:26px}
-#map{display:grid;grid-template-columns:1.82fr 1fr;background:var(--ink);color:#fff;border-radius:22px;overflow:hidden}
-figure,aside{margin:0;padding:clamp(18px,2.5vw,32px);min-width:0}
-figure{display:grid;align-content:space-between;gap:14px}
-.label{color:#b4d6da}
-svg{display:block;width:100%;height:auto}
-figcaption,.hint{font-size:15px;color:#d3e6eb}
-figcaption code{color:var(--mint);white-space:nowrap}
-aside{background:#193c48}
-.reset{color:white;font-size:14px;padding:8px 0}
-aside h2{font-size:23px;margin:0}
-.choice{display:grid;grid-template-columns:1fr auto 1em;border:1px solid #6e919a;border-radius:10px;color:white;padding:12px 15px;margin-top:10px;text-decoration:none;font-size:16px;scroll-margin-top:55vh}
-.choice:hover{background:#285666}
-.choice:after{content:"↗"}
-.choice:target{background:var(--mint);border-color:var(--mint);color:var(--ink)}
-.choice:target:after{content:"✓";font-weight:bold}
-#map:has(.choice:target) svg [id^="unit-"]{fill:#a9c2ca}
-#map:has(#hit-1:target) #unit-1,
-#map:has(#hit-2:target) #unit-2,
-#map:has(#hit-3:target) #unit-3{fill:var(--mint);stroke:var(--mint);stroke-width:4}
-#map:has(.choice:target) svg text{stroke:none}
-.hint{margin:8px 0 16px}
-.notes{margin:32px 0;display:grid;grid-template-columns:1fr 1fr;gap:2rem 4vw}
-section{min-width:0;scroll-margin-top:1em;border-top:1px solid var(--line);padding-top:20px}
-pre{padding:16px;background:#e5ece5;font-size:15px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere}
-code{font-size:.95em;overflow-wrap:anywhere}
-footer{border-top:1px solid var(--line);border-bottom:0}
-@media(max-width:820px){
-  #map,.notes{grid-template-columns:1fr}
-  figure{gap:8px}
-  svg{max-width:540px;margin:auto}
-  header,footer{padding:16px 0;font-size:13px}
-  h1{margin-top:20px}
-  .intro{margin-bottom:18px}
-  .hint{margin:4px 0 10px}
-  .choice{padding:10px 14px}
-}
-@media(max-width:500px){header{gap:.5rem}.brand{font-size:11px}nav{gap:12px}.choice{font-size:15px}aside h2{font-size:21px}}
+@@style@@
+@@css@@
 </style>
 </head>
 <body>
-<header>
-  <span class="brand"><span class="logo"></span>dna-repeats</span>
-  <nav aria-label="Readme"><a href="#quick-start">Quick start</a><a href="@@REPO@@">GitHub ↗</a></nav>
-</header>
+<header><span class="brand"><svg aria-hidden="true" viewBox="0 0 80 32" fill="none" stroke-width="5" stroke-linecap="round"><path stroke="#0c303a" d="M4 16Q22 -9 40 16T76 16"/><path stroke="#169880" d="M4 16Q22 41 40 16T76 16"/></svg>dna-repeats</span><nav aria-label="Readme"><a href="#quick-start">Quick start</a><a href="@@REPO@@">GitHub ↗</a></nav><span class="seed">Seed @@seed@@</span></header>
 <main>
-<div class="intro">
-@@LEAD@@
+<h1>65,536 letters. <span>@@K@@ copies.</span></h1>
+<p class="intro">Pick a copy to see the same @@L@@ letters in a different neighborhood. This fictional map shows precomputed locations.</p>
+<p hidden id="startup-error" role="alert">The interactive map could not start. The static example follows.</p>
+<div class="spread">
+<div>
+<div id="fallback">
+<div class="workspace" id="map">
+<figure>
+<div class="row"><span class="tag">Full corpus</span></div>
+<div class="chart"><img alt="Each colored cell is one fictional letter. The map runs left to right across 128 rows of 512 letters." src="data:image/png;base64,@@picture@@">@@pins@@</div>
+<div class="legend"><span class="A">A</span><span class="C">C</span><span class="G">G</span><span class="T">T</span><span>Repeat</span></div>
+<figcaption>Read left to right, 512 letters per row. The first letter is at offset 0. <br>All highlights come from the precomputed insertion positions.</figcaption>
+</figure>
+<aside>
+<div class="row"><h2>Inspect a copy</h2><a href="#map">Overview</a></div>
+<nav aria-label="Choose a copy" class="copies">@@controls@@</nav>
+<p class="hint">Choose a number to outline its location in amber. Each close-up includes four letters on either side.</p>
+@@cards@@
+</aside>
 </div>
-<div id="map">
-  <figure>
-    <div class="label">Fictional string &nbsp; / &nbsp; 15 letters</div>
-@@GRAPHIC@@
-    <figcaption>
-@@CAPTION@@
-    </figcaption>
-  </figure>
-  <aside aria-label="Highlight a copy">
-    <div class="bar"><h2>Select a copy</h2><a class="reset" href="#map">Reset</a></div>
-    <p class="hint">Choose a range to highlight its letters. Both endpoints are included.</p>
-    <a class="choice" id="hit-1" href="#hit-1"><b>First</b> <span>0–2</span></a>
-    <a class="choice" id="hit-2" href="#hit-2"><b>Second</b> <span>5–7</span></a>
-    <a class="choice" id="hit-3" href="#hit-3"><b>Third</b> <span>12–14</span></a>
-  </aside>
+<div class="mini">
+@@graphic@@
+<div>
+<div class="row"><h2>A closer look at gaps</h2><a href="#map">Reset</a></div>
+<nav aria-label="Short example">
+<a class="choice" id="hit-1" href="#hit-1">First 0–2</a>
+<a class="choice" id="hit-2" href="#hit-2">Second 5–7</a>
+<a class="choice" id="hit-3" href="#hit-3">Third 12–14</a>
+</nav>
 </div>
+</div>
+</div>
+<div class="caption">@@caption@@</div>
+</div>
+<div class="reference">
+<div class="stats">
+<div><strong>@@random@@</strong>Random background letters</div>
+<div><strong>@@coverage@@</strong>Letters in @@K@@ copies</div>
+<div><strong>@@min@@</strong>Shortest gap</div>
+<div><strong>@@max@@</strong>Longest gap</div>
+</div>
+<details><summary>Compare all @@K@@ positions</summary>
+<p>Start and end offsets include both endpoints. The gap counts only letters between copies.</p>
+<table><thead><tr><th>Copy</th><th>Start</th><th>End</th><th>Gap before</th></tr></thead><tbody>@@rows@@</tbody></table></details>
+<details><summary>Read the full fictional string</summary><p>These are the same 65,536 letters shown in the map. Line breaks adapt to your screen.</p><code id="corpus" tabindex="0">@@corpus@@</code></details>
+<details><summary>How seed @@seed@@ made this example</summary>
+<p>A single <a href="https://github.com/pmarreck/random/tree/025671ff4b83820885a1c26bf417e5e8739686c0">randomz 0.4.0</a> stream chose the length (12–24), copy count (9–16), letters, positions and background. This example reserves at least 128 letters between copies and 32 at each end. Copies must cover less than half the string.</p>
+<p>The background treats the four letters as equally likely and independent. Adjacent letters are identical @@same@@% of the time in the finished example. Equal odds give an expected 25% in the background. Real DNA can differ. In <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1913523/#T2">one human sample</a>, the reported frequencies of AA, CC, GG and TT add up to 30.4%.</p></details>
+<div class="about">@@lead@@</div>
 <div class="notes">
-@@NOTES@@
+@@notes@@
+</div>
+</div>
 </div>
 </main>
-<footer><span>@@REVISION@@</span><a href="@@REPO@@/blob/yolo/LICENSE">MIT license ↗</a></footer>
+<footer>
+<span>@@REVISION@@</span>
+<span><a href="https://usgraphics.com/products/berkeley-mono">Berkeley Mono</a> by U.S. Graphics Company</span>
+<details><summary>Licenses</summary>
+<p><a href="@@REPO@@/blob/yolo/LICENSE">dna-repeats · MIT</a></p>
+<p><a href="https://github.com/elm/core/blob/1.0.5/LICENSE">Elm libraries · BSD 3-Clause</a></p>
+</details>
+</footer>
+<script>
+@@javascript@@
+</script>
+<script>
+@@bootstrap@@
+</script>
 </body>
 </html>
