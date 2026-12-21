@@ -2,7 +2,9 @@
 
 Find repeated stretches of DNA and see exactly where each copy starts.
 The **dna-repeats** CLI reports repeat families and CRISPR arrays as text or JSON.
-One [benchmark run](#benchmark) covered 30 genomes in 0.56 seconds.
+In a [30-genome benchmark](#benchmark), **dna-repeats took 0.56 seconds** with
+its default settings and **3.78 seconds** on one thread. MinCED took 15.56 seconds
+and PILER-CR took 24.57 seconds, both on one thread.
 
 ![Three highlighted GTA blocks with two letters in the first gap and four in the second.](docs/img/repeats.svg)
 
@@ -25,13 +27,22 @@ See the [CLI reference](docs/reference.md#usage) for output columns and
 
 ## Benchmark
 
-On held-out set 3, dna-repeats found **68 of 73** curated arrays across 30 genomes.
+All three tools scanned the same 30 genomes in held-out set 3.
+At both thread settings, dna-repeats found **68 of 73** curated CRISPR arrays,
+one more than MinCED and five more than PILER-CR.
+
+| Tool | Total wall time | Arrays found |
+|:-----|----------------:|-------------:|
+| **dna-repeats** (default) | **0.56 s** | **68 of 73** |
+| **dna-repeats** (one thread) | **3.78 s** | **68 of 73** |
+| MinCED 0.4.2 | 15.56 s | 67 of 73 |
+| PILER-CR 1.06 | 24.57 s | 63 of 73 |
+
 The [scoreboard log](https://github.com/pmarreck/dna_repeats/tree/13cb5b477cdffb646c3b7c4750e4a5027d5b8f40/bench)
-records a run at [`1d0dcca`](https://github.com/pmarreck/dna_repeats/commit/1d0dcca5df2a65573fbef376cce7dfa3d53847e4)
-on an AMD Threadripper 3990X with 128 hardware threads.
-Summed wall time was 0.56 seconds at the default thread count and 3.78 seconds
-on one thread. These are observations from one machine. See the
-[scoring criteria and comparison runs](docs/reference.md#benchmark-details).
+records this run at [`1d0dcca`](https://github.com/pmarreck/dna_repeats/commit/1d0dcca5df2a65573fbef376cce7dfa3d53847e4)
+on an AMD Threadripper 3990X. The default allowed up to 128 hardware threads.
+MinCED and PILER-CR each used one thread. Times sum the 30 runs per tool.
+See the [scoring criteria and separate benchmark runs](docs/reference.md#benchmark-details).
 
 ## Development
 
