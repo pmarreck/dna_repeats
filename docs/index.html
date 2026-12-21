@@ -21,7 +21,7 @@
 <meta name="twitter:description" content="Explore 14 copies of one 24-letter string in a fictional example built from seed 42.">
 <meta name="twitter:image" content="https://pmarreck.github.io/dna_repeats/card.png">
 <meta name="twitter:image:alt" content="A double helix over three highlighted GTA blocks.">
-<script type="application/json" id="frontmatter">{"demo":"precomputed","kind":"guide","language":"en","revision":"25b171552c967d8b6f32c0cbae018773152258e1","schema":1,"sources":["README.md","docs/img/repeats.svg"],"title":"dna-repeats","example":{"seed":42,"unit":"CGAGCATAGCTAGATCACTCTTCG","starts":[839,6482,11111,11655,12223,12798,13209,15521,33785,35350,41381,47584,55371,59439],"randomz":"0.4.0","recipe":1}}</script>
+<script type="application/json" id="frontmatter">{"demo":"precomputed","kind":"guide","language":"en","revision":"5990c4f1bb48e7498485c30c4cf1d02913dd56a6","schema":1,"sources":["README.md","docs/img/repeats.svg"],"title":"dna-repeats","example":{"seed":42,"unit":"CGAGCATAGCTAGATCACTCTTCG","starts":[839,6482,11111,11655,12223,12798,13209,15521,33785,35350,41381,47584,55371,59439],"randomz":"0.4.0","recipe":1}}</script>
 <style>
 :root{--ink:#0c303a;--lime:#bdfa78;--pale:#d3e8e5;--teal:#08665c;--rule:#b6c7c1;--mono:"Berkeley Mono",ui-monospace,monospace}
 *{box-sizing:border-box}
@@ -227,7 +227,7 @@ pre{padding:16px;background:#e5ece5;font:15px var(--mono);border-radius:10px;whi
 <details><summary>How seed 42 made this example</summary>
 <p>A single <a href="https://github.com/pmarreck/random/tree/025671ff4b83820885a1c26bf417e5e8739686c0">randomz 0.4.0</a> stream chose the length (12–24), copy count (9–16), letters, positions and background. This example reserves at least 128 letters between copies and 32 at each end. Copies must cover less than half the string.</p>
 <p>The background treats the four letters as equally likely and independent. Adjacent letters are identical 24.88% of the time in the finished example. Equal odds give an expected 25% in the background. Real DNA can differ. In <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1913523/#T2">one human sample</a>, the reported frequencies of AA, CC, GG and TT add up to 30.4%.</p></details>
-<div class="about"><p>Find repeated stretches of DNA and see exactly where each copy starts. The <strong>dna-repeats</strong> CLI reports repeat families and CRISPR arrays as text or JSON. One <a href="#benchmark">benchmark run</a> covered 30 genomes in 0.56 seconds.</p></div>
+<div class="about"><p>Find repeated stretches of DNA and see exactly where each copy starts. The <strong>dna-repeats</strong> CLI reports repeat families and CRISPR arrays as text or JSON. In a <a href="#benchmark">30-genome benchmark</a>, <strong>dna-repeats took 0.56 seconds</strong> with its default settings and <strong>3.78 seconds</strong> on one thread. MinCED took 15.56 seconds and PILER-CR took 24.57 seconds, both on one thread.</p></div>
 <div class="notes">
 <section id="quick-start" class="level2">
 <h2>Quick start</h2>
@@ -237,14 +237,46 @@ pre{padding:16px;background:#e5ece5;font:15px var(--mono);border-radius:10px;whi
 </section>
 <section id="benchmark" class="level2">
 <h2>Benchmark</h2>
-<p>On held-out set 3, dna-repeats found <strong>68 of 73</strong> curated arrays across 30 genomes. The <a href="https://github.com/pmarreck/dna_repeats/tree/13cb5b477cdffb646c3b7c4750e4a5027d5b8f40/bench">scoreboard log</a> records a run at <a href="https://github.com/pmarreck/dna_repeats/commit/1d0dcca5df2a65573fbef376cce7dfa3d53847e4"><code>1d0dcca</code></a> on an AMD Threadripper 3990X with 128 hardware threads. Summed wall time was 0.56 seconds at the default thread count and 3.78 seconds on one thread. These are observations from one machine. See the <a href="https://github.com/pmarreck/dna_repeats/blob/yolo/docs/reference.md#benchmark-details">scoring criteria and comparison runs</a>.</p>
+<p>All three tools scanned the same 30 genomes in held-out set 3. At both thread settings, dna-repeats found <strong>68 of 73</strong> curated CRISPR arrays, one more than MinCED and five more than PILER-CR.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Tool</th>
+<th style="text-align: right;">Total wall time</th>
+<th style="text-align: right;">Arrays found</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>dna-repeats</strong> (default)</td>
+<td style="text-align: right;"><strong>0.56 s</strong></td>
+<td style="text-align: right;"><strong>68 of 73</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>dna-repeats</strong> (one thread)</td>
+<td style="text-align: right;"><strong>3.78 s</strong></td>
+<td style="text-align: right;"><strong>68 of 73</strong></td>
+</tr>
+<tr>
+<td style="text-align: left;">MinCED 0.4.2</td>
+<td style="text-align: right;">15.56 s</td>
+<td style="text-align: right;">67 of 73</td>
+</tr>
+<tr>
+<td style="text-align: left;">PILER-CR 1.06</td>
+<td style="text-align: right;">24.57 s</td>
+<td style="text-align: right;">63 of 73</td>
+</tr>
+</tbody>
+</table>
+<p>The <a href="https://github.com/pmarreck/dna_repeats/tree/13cb5b477cdffb646c3b7c4750e4a5027d5b8f40/bench">scoreboard log</a> records this run at <a href="https://github.com/pmarreck/dna_repeats/commit/1d0dcca5df2a65573fbef376cce7dfa3d53847e4"><code>1d0dcca</code></a> on an AMD Threadripper 3990X. The default allowed up to 128 hardware threads. MinCED and PILER-CR each used one thread. Times sum the 30 runs per tool. See the <a href="https://github.com/pmarreck/dna_repeats/blob/yolo/docs/reference.md#benchmark-details">scoring criteria and separate benchmark runs</a>.</p>
 </section>
 </div>
 </div>
 </div>
 </main>
 <footer>
-<span>r128-25b171</span>
+<span>r130-5990c4</span>
 <span><a href="https://usgraphics.com/products/berkeley-mono">Berkeley Mono</a> by U.S. Graphics Company</span>
 <details><summary>Licenses</summary>
 <p><a href="https://github.com/pmarreck/dna_repeats/blob/yolo/LICENSE">dna-repeats · MIT</a></p>
